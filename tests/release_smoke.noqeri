@@ -1,0 +1,8 @@
+// SPDX-License-Identifier: Apache-2.0
+module grove_test
+
+export function groveSmoke(): bool {
+    let limits = ArenaLimits { capacity: 1048576 as usize alignment: 16 as usize }
+    let handle = Handle { index: 4 as usize generation: 1 as u32 }
+    return limitsValid(limits) && handleValid(handle) && remainingValid(1024 as usize, limits.capacity)
+}
