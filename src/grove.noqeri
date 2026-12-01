@@ -1,0 +1,11 @@
+// SPDX-License-Identifier: Apache-2.0
+module grove
+
+record ArenaLimits { capacity: usize alignment: usize }
+record Handle { index: usize generation: u32 }
+
+export function capacityValid(capacity: usize): bool { return capacity > 0 as usize && capacity <= 1073741824 as usize }
+export function alignmentValid(alignment: usize): bool { return alignment > 0 as usize && alignment <= 4096 as usize && (alignment & (alignment - 1 as usize)) == 0 as usize }
+export function limitsValid(limits: ArenaLimits): bool { return capacityValid(limits.capacity) && alignmentValid(limits.alignment) }
+export function handleValid(handle: Handle): bool { return handle.generation > 0 as u32 }
+export function remainingValid(remaining: usize, capacity: usize): bool { return remaining <= capacity }
